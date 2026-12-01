@@ -1,0 +1,6 @@
+# Rows `work checks` runs before a branch is submitted. Add a [[check]] with name, run, budget_ms.
+
+[[check]]
+name = "lint"
+run = "python3 -m compileall -q app config.py wsgi.py"
+budget_ms = 10000
