@@ -1,0 +1,15 @@
+# Declares the landing gate to testenv, so `testenv --suites gate <branch> collecting-website`
+# runs it: the same checks deploy.yml runs before a deploy.
+image = "docker.io/library/python:3.12-bookworm"
+workdir = "/work"
+timeout = 600
+# ci_entry is the command a queue.local round runs on its round VM: the whole gate. The round
+# itself starts a container of `image` with the tree at `workdir` and runs this inside it, so
+# the command must not start a container (the image has no podman).
+# It is the gate tier's `bash -c` command; change the two together.
+ci_entry = "python3 -m venv /tmp/collecting-website-gate-venv && /tmp/collecting-website-gate-venv/bin/pip install -q -r requirements.txt && /tmp/collecting-website-gate-venv/bin/python run_tests.py"
+default = ["gate"]
+
+[tier.gate]
+argv = ["bash", "-c", "python3 -m venv /tmp/collecting-website-gate-venv && /tmp/collecting-website-gate-venv/bin/pip install -q -r requirements.txt && /tmp/collecting-website-gate-venv/bin/python run_tests.py"]
+timeout = 600
